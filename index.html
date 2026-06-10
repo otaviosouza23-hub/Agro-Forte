@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Agro Forte, Futuro Sustentável | Inovação Agrícola</title>
+   <style>
+       @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+       /* Variáveis de Design (Design System) */
+       :root {
+           --primary: #133c24;
+           --primary-light: #1b4332;
+           --accent: #52b788;
+           --accent-light: #74c69d;
+           --text-dark: #212529;
+           --text-muted: #6c757d;
+           --bg-light: #f8f9fa;
+           --bg-white: #ffffff;
+           --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+       }
+
+
+       /* Reset Geral */
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           font-family: 'Poppins', sans-serif;
+           scroll-behavior: smooth;
+       }
+
+
+       body {
+           background-color: var(--bg-light);
+           color: var(--text-dark);
+           overflow-x: hidden;
+       }
+
+
+       /* Componentes Globais */
+       .container {
+           max-width: 1200px;
+           margin: 0 auto;
+           padding: 0 24px;
+       }
+
+
+       .section-title {
+           text-align: center;
+           margin-bottom: 50px;
+       }
+
+
+       .section-title h2 {
+           font-size: 2.5rem;
+           color: var(--primary);
+           position: relative;
+           display: inline-block;
+           padding-bottom: 15px;
+       }
+
+
+       .section-title h2::after {
+           content: '';
+           position: absolute;
+           width: 60px;
+           height: 4px;
+           background-color: var(--accent);
+           bottom: 0;
+           left: 50%;
+           transform: translateX(-50%);
+           border-radius: 2px;
+       }
+
+
+       .section-title p {
+           color: var(--text-muted);
+           margin-top: 15px;
+           font-size: 1.1rem;
+       }
+
+
+       /* Botões */
+       .btn {
+           display: inline-block;
+           padding: 14px 32px;
+           border-radius: 50px;
+           text-decoration: none;
+           font-weight: 600;
+           transition: var(--transition);
+           cursor: pointer;
+       }
+
+
+       .btn-primary {
+           background-color: var(--accent);
+           color: var(--primary);
+           box-shadow: 0 4px 15px rgba(82, 183, 136, 0.3);
+       }
+
+
+       .btn-primary:hover {
+           background-color: var(--accent-light);
+           transform: translateY(-3px);
+           box-shadow: 0 8px 25px rgba(82, 183, 136, 0.5);
+       }
+
+
+       .btn-outline {
+           border: 2px solid var(--bg-white);
+           color: var(--bg-white);
+           margin-left: 15px;
+       }
+
+
+       .btn-outline:hover {
+           background-color: var(--bg-white);
+           color: var(--primary);
+           transform: translateY(-3px);
+       }
+
+
+       /* Header & Navbar */
+       header {
+           background-color: rgba(19, 60, 36, 0.95);
+           backdrop-filter: blur(12px);
+           position: sticky;
+           top: 0;
+           z-index: 1000;
+           box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+           padding: 1rem 0;
+       }
+
+
+       .nav-container {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+       }
+
+
+       .logo {
+           font-size: 1.7rem;
+           font-weight: 700;
+           color: var(--bg-white);
+           text-decoration: none;
+       }
+
+
+       .logo span {
+           color: var(--accent);
+       }
+
+
+       nav ul {
+           display: flex;
+           list-style: none;
+       }
+
+
+       nav ul li {
+           margin-left: 35px;
+       }
+
+
+       nav ul li a {
+           color: rgba(255, 255, 255, 0.85);
+           text-decoration: none;
+           font-weight: 500;
+           font-size: 1rem;
+           transition: var(--transition);
+           position: relative;
+           padding: 8px 0;
+       }
+
+
+       nav ul li a::after {
+           content: '';
+           position: absolute;
+           width: 0;
+           height: 2px;
+           bottom: 0;
+           left: 0;
+           background-color: var(--accent);
+           transition: var(--transition);
+       }
+
+
+       nav ul li a:hover {
+           color: var(--bg-white);
+       }
+
+
+       nav ul li a:hover::after {
+           width: 100%;
+       }
+
+
+       /* Hero Section com Nova Imagem de Impacto */
+       .hero {
+           background: linear-gradient(rgba(10, 30, 18, 0.8), rgba(19, 60, 36, 0.6)),
+                       url('https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+           height: 90vh;
+           display: flex;
+           align-items: center;
+           color: var(--bg-white);
+           text-align: left;
+       }
+
+
+       .hero-content {
+           max-width: 800px;
+       }
+
+
+       .hero h1 {
+           font-size: 4rem;
+           font-weight: 700;
+           line-height: 1.15;
+           margin-bottom: 25px;
+           text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+       }
+
+
+       .hero p {
+           font-size: 1.3rem;
+           margin-bottom: 40px;
+           color: rgba(255, 255, 255, 0.9);
+           font-weight: 300;
+       }
+
+
+       /* Seção Sobre Nós & Métricas */
+       .about {
+           padding: 100px 0;
+           background-color: var(--bg-white);
+       }
+
+
+       .about-wrapper {
+           display: grid;
+           grid-template-columns: 1fr 1fr;
+           gap: 60px;
+           align-items: center;
+       }
+
+
+       .about-text h3 {
+           font-size: 2rem;
+           color: var(--primary);
+           margin-bottom: 20px;
+       }
+
+
+       .about-text p {
+           color: var(--text-muted);
+           margin-bottom: 30px;
+           font-size: 1.05rem;
+       }
+
+
+       .stats {
+           display: grid;
+           grid-template-columns: 1fr 1fr;
+           gap: 20px;
+       }
+
+
+       .stat-box {
+           background-color: var(--bg-light);
+           padding: 30px;
+           border-radius: 15px;
+           text-align: center;
+           border-bottom: 4px solid var(--accent);
+       }
+
+
+       .stat-box h4 {
+           font-size: 2.5rem;
+           color: var(--primary);
+           font-weight: 700;
+       }
+
+
+       .stat-box p {
+           color: var(--text-muted);
+           font-size: 0.95rem;
+           margin: 0;
+       }
+
+
+       /* Seção Soluções (Cards) */
+       .solutions {
+           padding: 100px 0;
+       }
+
+
+       .solutions-grid {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+           gap: 30px;
+       }
+
+
+       .solution-card {
+           background: var(--bg-white);
+           border-radius: 20px;
+           overflow: hidden;
+           box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+           transition: var(--transition);
+       }
+
+
+       .solution-card:hover {
+           transform: translateY(-10px);
+           box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+       }
+
+
+       .solution-img {
+           height: 220px;
+           background-size: cover;
+           background-position: center;
+       }
+
+
+       .solution-info {
+           padding: 35px;
+       }
+
+
+       .solution-info h3 {
+           color: var(--primary);
+           margin-bottom: 15px;
+           font-size: 1.4rem;
+       }
+
+
+       .solution-info p {
+           color: var(--text-muted);
+           font-size: 0.98rem;
+       }
+
+
+       /* Seção Depoimentos */
+       .testimonials {
+           padding: 100px 0;
+           background-color: var(--primary);
+           color: var(--bg-white);
+       }
+
+
+       .testimonials .section-title h2 {
+           color: var(--bg-white);
+       }
+
+
+       .testimonial-grid {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+           gap: 30px;
+       }
+
+
+       .testimonial-card {
+           background-color: rgba(255, 255, 255, 0.05);
+           padding: 40px;
+           border-radius: 20px;
+           backdrop-filter: blur(5px);
+           border: 1px solid rgba(255, 255, 255, 0.1);
+       }
+
+
+       .testimonial-card p {
+           font-style: italic;
+           margin-bottom: 25px;
+           font-size: 1.05rem;
+           color: rgba(255, 255, 255, 0.9);
+       }
+
+
+       .client-info h5 {
+           font-size: 1.1rem;
+           color: var(--accent);
+       }
+
+
+       .client-info span {
+           font-size: 0.85rem;
+           color: rgba(255, 255, 255, 0.6);
+       }
+
+
+       /* Rodapé Completo */
+       footer {
+           background-color: #0b1e13;
+           color: rgba(255, 255, 255, 0.7);
+           padding: 80px 0 30px 0;
+           font-size: 0.95rem;
+       }
+
+
+       .footer-grid {
+           display: grid;
+           grid-template-columns: 2fr 1fr 1fr;
+           gap: 50px;
+           margin-bottom: 60px;
+       }
+
+
+       .footer-logo h3 {
+           color: var(--bg-white);
+           font-size: 1.8rem;
+           margin-bottom: 20px;
+       }
+
+
+       .footer-links h4 {
+           color: var(--bg-white);
+           margin-bottom: 25px;
+           font-size: 1.2rem;
+       }
+
+
+       .footer-links ul {
+           list-style: none;
+       }
+
+
+       .footer-links ul li {
+           margin-bottom: 12px;
+       }
+
+
+       .footer-links ul li a {
+           color: rgba(255, 255, 255, 0.7);
+           text-decoration: none;
+           transition: var(--transition);
+       }
+
+
+       .footer-links ul li a:hover {
+           color: var(--accent);
+           padding-left: 5px;
+       }
+
+
+       .footer-bottom {
+           border-top: 1px solid rgba(255, 255, 255, 0.1);
+           padding-top: 30px;
+           text-align: center;
+           font-size: 0.85rem;
+       }
+
+
+       /* Responsividade Avançada */
+       @media (max-width: 992px) {
+           .about-wrapper { grid-template-columns: 1fr; gap: 40px; }
+           .hero h1 { font-size: 3rem; }
+       }
+
+
+       @media (max-width: 768px) {
+           nav ul { display: none; }
+           .hero h1 { font-size: 2.3rem; }
+           .hero p { font-size: 1.1rem; }
+           .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+           .btn { display: block; text-align: center; margin-bottom: 15px; }
+           .btn-outline { margin-left: 0; }
+       }
+   </style>
+</head>
+<body>
+
+
+   <!-- Cabeçalho Institucional -->
+   <header>
+       <div class="container nav-container">
+           <a href="#" class="logo">Agro<span>Forte</span></a>
+           <nav>
+               <ul>
+                   <li><a href="#inicio">Início</a></li>
+                   <li><a href="#sobre">Quem Somos</a></li>
+                   <li><a href="#solucoes">Soluções</a></li>
+                   <li><a href="#depoimentos">Resultados</a></li>
+                   <li><a href="#contato">Contato</a></li>
+               </ul>
+           </nav>
+       </div>
+   </header>
+
+
+   <!-- Banner Principal (Hero) -->
+   <section id="inicio" class="hero">
+       <div class="container">
+           <div class="hero-content">
+               <h1>O Futuro da Agricultura é Sustentável</h1>
+               <p>Unimos tecnologia de precisão de última geração com o respeito à terra para gerar safras recordes e ecologicamente viáveis.</p>
+               <a href="#solucoes" class="btn btn-primary">Nossas Soluções</a>
+               <a href="#sobre" class="btn btn-outline">Saber Mais</a>
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Seção Quem Somos e Métricas -->
+   <section id="sobre" class="about">
+       <div class="container">
+           <div class="about-wrapper">
+               <div class="about-text">
+                   <h3>Alimentando o mundo com inteligência e consciência.</h3>
+                   <p>Há mais de uma década lideramos a transição para um agronegócio inteligente no Brasil. Desenvolvemos estratégias sob medida que reduzem o desperdício de insumos enquanto multiplicam o potencial de colheita dos produtores parceiros.</p>
+                   <p>Nossa missão é garantir a segurança alimentar das próximas gerações sem comprometer os recursos naturais do nosso planeta.</p>
+               </div>
+               <div class="stats">
+                   <div class="stat-box">
+                       <h4>+500k</h4>
+                       <p>Hectares Monitorados</p>
+                   </div>
+                   <div class="stat-box">
+                       <h4>35%</h4>
+                       <p>Economia de Água</p>
+                   </div>
+                   <div class="stat-box">
+                       <h4>1200+</h4>
+                       <p>Produtores Atendidos</p>
+                   </div>
+                   <div class="stat-box">
+                       <h4>22%</h4>
+                       <p>Aumento em Média de Safra</p>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Seção Soluções Integradas -->
+   <section id="solucoes" class="solutions">
+       <div class="container">
+           <div class="section-title">
+               <h2>Soluções Tecnológicas</h2>
+               <p>Inovação de ponta a ponta para otimizar os seus resultados no campo.</p>
+           </div>
+           <div class="solutions-grid">
+               <!-- Card 1 -->
+               <div class="solution-card">
+                   <div class="solution-img" style="background-image: url('https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=500&q=80');"></div>
+                   <div class="solution-info">
+                       <h3>Monitoramento via Drone</h3>
+                       <p>Mapeamento térmico e multiespectral aéreo para identificar pragas, falhas de plantio e estresse hídrico em tempo recorde.</p>
+                   </div>
+               </div>
+               <!-- Card 2 -->
+               <div class="solution-card">
+                   <div class="solution-img" style="background-image: url('https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=80');"></div>
+                   <div class="solution-info">
+                       <h3>Manejo Regenerativo</h3>
+                       <p>Consultoria especializada em rotação de culturas e recuperação biológica do solo, garantindo a longevidade da sua terra.</p>
+                   </div>
+               </div>
+               <!-- Card 3 -->
+               <div class="solution-card">
+                   <div class="solution-img" style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=500&q=80');"></div>
+                   <div class="solution-info">
+                       <h3>Análise de Dados IA</h3>
+                       <p>Plataformas que cruzam dados climáticos e históricos para prever a melhor janela de colheita e aplicação de insumos.</p>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Seção de Depoimentos / Prova Social -->
+   <section id="depoimentos" class="testimonials">
+       <div class="container">
+           <div class="section-title">
+               <h2>Quem Confia na AgroForte</h2>
+               <p>Veja o depoimento de produtores que transformaram suas fazendas.</p>
+           </div>
+           <div class="testimonial-grid">
+               <div class="testimonial-card">
+                   <p>"A redução de custos com defensivos agrícolas pagou o investimento na AgroForte logo nos primeiros 4 meses. Super recomendo!"</p>
+                   <div class="client-info">
+                       <h5>Ricardo Pozzi</h5>
+                       <span>Fazenda Sol Nascente - MT</span>
+                   </div>
+               </div>
+               <div class="testimonial-card">
+                   <p>"O suporte técnico deles é impecável. Conseguimos salvar uma safra inteira de soja identificando focos de pragas no início usando os drones."</p>
+                   <div class="client-info">
+                       <h5>Marina Vasconcellos</h5>
+                       <span>Grupo HortiVerde - GO</span>
+                   </div>
+               </div>
+               <div class="testimonial-card">
+                   <p>"Sustentabilidade deixou de ser apenas um discurso e virou lucro real na minha propriedade graças às análises de solo de precisão."</p>
+                   <div class="client-info">
+                       <h5>Carlos Eduardo</h5>
+                       <span>Estância Velha - RS</span>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+
+
+   <!-- Rodapé Completo e Profissional -->
+   <footer id="contato">
+       <div class="container footer-grid">
+           <div class="footer-logo">
+               <h3>Agro<span>Forte</span></h3>
+               <p>Transformando a força da terra com a inteligência da tecnologia. Juntos, cultivamos soluções eficientes e sustentáveis para o agronegócio moderno.</p>
+           </div>
+           <div class="footer-links">
+               <h4>Navegação</h4>
+               <ul>
+                   <li><a href="#inicio">Início</a></li>
+                   <li><a href="#sobre">Quem Somos</a></li>
+                   <li><a href="#solucoes">Soluções</a></li>
+                   <li><a href="#depoimentos">Resultados</a></li>
+               </ul>
+           </div>
+           <div class="footer-links">
+               <h4>Contato</h4>
+               <ul>
+                   <li>AV.Paranaense, Ouro Verde-Sengés PR -</li>
+                   <li>📞 (43) 3456-7890</li>
+                   <li>✉️ contato@agrofortesustentavel.com</li>
+               </ul>
+           </div>
+       </div>
+       <div class="footer-bottom">
+           <p>&copy; 2026 AgroForte - Todos os direitos reservados. Cultivando Inovação.</p>
+       </div>
+   </footer>
+
+
+</body>
+</html>
